@@ -11,14 +11,6 @@
     <div class="bio-content">
         <p>Systems &amp; tooling-focused Computer Science student building Rust apps, developer tools, and Linux-first software.</p>
     </div>
-    {% if config.extra.location or config.extra.availability %}
-    <p class="hero-availability">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>
-            {% if config.extra.location %}Based in {{ config.extra.location }}{% endif %}{% if config.extra.location and config.extra.availability %} &middot; {% endif %}{% if config.extra.availability %}{{ config.extra.availability }}{% endif %}
-        </span>
-    </p>
-    {% endif %}
 </div>
 
 {% set projects_section = get_section(path="projects/_index.md", required=false) %}
