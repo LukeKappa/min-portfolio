@@ -19,20 +19,6 @@
         </span>
     </p>
     {% endif %}
-    <div class="buttons hero-actions">
-        {% if config.extra.cv_url %}
-        <a class="button colored" href="{{ config.extra.cv_url }}" target="_blank" rel="noopener noreferrer">Download CV &rarr;</a>
-        {% endif %}
-        {% if config.extra.github %}
-        <a class="button" href="{{ config.extra.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-        {% endif %}
-        {% if config.extra.linkedin %}
-        <a class="button" href="{{ config.extra.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        {% endif %}
-        {% if config.extra.email %}
-        <a class="button" href="mailto:{{ config.extra.email }}">Email</a>
-        {% endif %}
-    </div>
 </div>
 
 {% set projects_section = get_section(path="projects/_index.md", required=false) %}

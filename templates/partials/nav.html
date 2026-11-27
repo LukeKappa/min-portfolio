@@ -99,7 +99,21 @@
 			{%- endif %}
 			{%- if config.extra.github or config.extra?.source_url %}
 				<li id="repo">
-					<a class="circle external" href="{{ config.extra.github | default(value=config.extra.source_url) }}" title="GitHub" rel="noopener noreferrer">
+					<a class="circle nav-social" href="{{ config.extra.github | default(value=config.extra.source_url) }}" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+						<i class="icon"></i>
+					</a>
+				</li>
+			{%- endif %}
+			{%- if config.extra.linkedin %}
+				<li id="nav-linkedin">
+					<a class="circle nav-social" href="{{ config.extra.linkedin }}" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+						<i class="icon"></i>
+					</a>
+				</li>
+			{%- endif %}
+			{%- if config.extra.email %}
+				<li id="nav-email">
+					<a class="circle nav-social" href="mailto:{{ config.extra.email }}" title="Email" aria-label="Email">
 						<i class="icon"></i>
 					</a>
 				</li>
