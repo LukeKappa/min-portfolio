@@ -73,28 +73,9 @@
 			{%- endif -%}
 			{%- if config.extra?.default_theme and config.extra.nav?.show_theme_switcher != false or config.extra.nav?.show_theme_switcher %}
 				<li id="theme-switcher">
-					<details class="closable">
-						<summary class="circle" title="{{ <translate key="theme" default="Theme" language_strings /> }}">
-							<i class="icon"></i>
-						</summary>
-						<ul>
-							<li>
-								<button class="circle" id="theme-light" title="{{ <translate key="theme_light" default="Switch to Light Theme" language_strings /> }}">
-									<i class="icon"></i>
-								</button>
-							</li>
-							<li>
-								<button class="circle" id="theme-dark" title="{{ <translate key="theme_dark" default="Switch to Dark Theme" language_strings /> }}">
-									<i class="icon"></i>
-								</button>
-							</li>
-							<li>
-								<button class="circle" id="theme-system" title="{{ <translate key="theme_system" default="Use System Theme" language_strings /> }}">
-									<i class="icon"></i>
-								</button>
-							</li>
-						</ul>
-					</details>
+					<button class="circle" id="theme-toggle" type="button" title="Switch to Light Theme" aria-label="Toggle light and dark theme">
+						<i class="icon"></i>
+					</button>
 				</li>
 			{%- endif %}
 			{%- if config.extra.github or config.extra?.source_url %}
