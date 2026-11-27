@@ -13,4 +13,8 @@ if [[ "$INSTALLED_VERSION" != 0.23* ]]; then
 fi
 
 echo "Building site with $(zola --version)..."
-zola build "$@"
+if [[ -n "${CF_PAGES_URL:-}" && "${CF_PAGES_BRANCH:-main}" != "main" ]]; then
+  zola build --base-url "$CF_PAGES_URL" "$@"
+else
+  zola build "$@"
+fi

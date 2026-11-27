@@ -20,8 +20,8 @@
     function getDims() {
       const isMobile = window.innerWidth <= 480;
       return isMobile
-        ? { w: 30, h: 11, r1: 14, r2: 6.5 }
-        : { w: 44, h: 13, r1: 21, r2: 9.5 };
+        ? { w: 30, h: 12, r1: 14, r2: 6 }
+        : { w: 44, h: 15, r1: 20, r2: 9 };
     }
 
     function render(time) {

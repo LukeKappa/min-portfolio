@@ -293,8 +293,9 @@ a.tag:hover {
 }
 
 .skill-group-label {
-    margin: 0 0 0.6rem;
-    font-size: 0.8rem;
+    margin: 0 0 0.65rem;
+    font-family: var(--font-system-ui);
+    font-size: 0.78rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -307,10 +308,12 @@ a.tag:hover {
     gap: 0.5rem;
     margin: 0;
     padding: 0;
+    padding-inline-start: 0;
     list-style: none;
 }
 
 .skill-tag {
+    margin: 0;
     background-color: var(--fg-muted-1);
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: var(--rounded-corner-small, 0.5rem);
@@ -599,11 +602,6 @@ main,
     max-width: min(var(--container-width), calc(100% - 2rem)) !important;
     width: 100% !important;
     margin-inline: auto !important;
-}
-
-.skills-wrapper {
-    max-width: 100% !important;
-    overflow: hidden !important;
 }
 
 /* Base Navbar Layout */
