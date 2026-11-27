@@ -1,6 +1,6 @@
 +++
 title = "WSL Raycast Extension"
-description = "A powerful Raycast extension to control and manage your Windows Subsystem for Linux distributions."
+description = "Open-source Raycast extension merged into the official raycast/extensions repo to control and manage Windows Subsystem for Linux distributions."
 template = "project.html"
 weight = 1
 aliases = ["wsl.html", "wsl", "wsl/"]
@@ -12,7 +12,8 @@ tags = ["TypeScript", "React", "Raycast", "WSL"]
 kind = "project"
 tech = [
     { name = "TypeScript", url = "https://www.typescriptlang.org/" },
-    { name = "React", url = "https://react.dev/" }
+    { name = "React", url = "https://react.dev/" },
+    { name = "Node.js", url = "https://nodejs.org/" }
 ]
 links = [
     { label = "GitHub", url = "https://github.com/raycast/extensions/tree/main/extensions/wsl-manager" },
@@ -24,7 +25,7 @@ links = [
 Switching between Windows and WSL often involves opening a terminal, checking running distributions, and manually typing commands. This context switching breaks flow, especially when simply checking system status or launching a specific shell.
 
 ## Solution
-This extension integrates WSL directly into Raycast, allowing you to view running distributions, start/stop instances, and launch shells with a single keystroke. It bridges the gap between the Windows UI and the Linux subsystem.
+Published on the Raycast Store and merged into the official `raycast/extensions` repository after upstream code review, this extension integrates WSL directly into Raycast. It lets you view running distributions, start/stop/restart instances, set defaults, and launch shells with a single keystroke.
 
 ## Features
 

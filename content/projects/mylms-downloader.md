@@ -21,7 +21,7 @@ links = [
 +++
 
 ## Problem
-Navigating Eduvos MyLMS to locate and download course materials is repetitive and slow. Files are scattered across weekly modules, requiring tedious clicking through nested pages. Multi-chapter books lack single-document export options, and mandatory weekly feedback surveys gate access to future module sections, disrupting student workflows.
+Navigating Eduvos MyLMS to locate and download course materials is repetitive and slow. Files are scattered across weekly modules, requiring tedious clicking through nested pages, and multi-chapter books lack single-document export options.
 
 ## Solution
 MyLMS Downloader is a Manifest v3 Chrome extension that injects lightweight controls directly into the course interface. It enables single-click and background bulk downloads of lecture slides, documents, archives, and books. All files are automatically saved and organized into a clean folder hierarchy on disk (`Downloads/MyLMS/[Course]/[Section]/`).
@@ -42,6 +42,5 @@ MyLMS Downloader is a Manifest v3 Chrome extension that injects lightweight cont
 - Headless PDF Printing &mdash; Exports multi-chapter Moodle books as a single, paginated PDF via `chrome.debugger` headless printing.
 - Clean Formatting &mdash; Automatically inserts page breaks at chapter boundaries.
 
-### Automated Feedback Completion
-- Bypass Gating Surveys &mdash; Automatically fills weekly gating questionnaires with neutral placeholders and submits forms to unlock subsequent week modules instantly.
+### Local-First Architecture
 - Zero External Requests &mdash; All logic runs entirely in the browser; no telemetry, no tracking, and no external servers.

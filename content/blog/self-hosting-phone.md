@@ -2,6 +2,7 @@
 title = "Self Hosting on an old phone"
 description = "Repurposing an older Android device to act as a lightweight, low-power server."
 date = 2026-05-01
+draft = true
 template = "article.html"
 aliases = ["self-hosting-phone.html", "self-hosting-phone", "self-hosting-phone/"]
 

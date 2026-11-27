@@ -6,7 +6,7 @@ weight = 3
 aliases = ["portfolio.html", "portfolio", "portfolio/"]
 
 [taxonomies]
-tags = ["Zola", "Rust", "Duckquill", "Sass"]
+tags = ["Zola", "Tera", "Duckquill", "SCSS"]
 
 [extra]
 kind = "project"
@@ -30,14 +30,14 @@ This project uses the [Zola](https://www.getzola.org/) static site generator pai
 ### Static Site Generation
 - Markdown-First Authoring &mdash; Write projects and technical articles in clean Markdown with TOML frontmatter.
 - Tera Templating &mdash; Reusable layout templates eliminate duplicated HTML boilerplate across pages.
-- Zero Client-Side JavaScript Runtime &mdash; Table of Contents, reading times, word counts, and metadata are rendered at build time with minimal footprint.
+- Minimal Client-Side JavaScript &mdash; Table of Contents, reading times, word counts, and metadata are rendered at build time, keeping client-side JS strictly to lightweight Fuse.js search, theme switching, and the ASCII animation.
 
 ### Design System &amp; Accessibility
-- Duckquill Theme Architecture &mdash; SCSS design system featuring automatic light/dark mode, accent tinting, and accessible contrast ratios.
-- Smooth Skills Carousel &mdash; Infinite skills marquee with hover pause and `@media (prefers-reduced-motion)` support.
+- Duckquill Theme Architecture &mdash; SCSS design system featuring automatic light/dark mode, monochrome OLED styling, and accessible contrast ratios.
+- Scannable Grouped Skills &mdash; Clean, static skill categories organized by Languages, Frameworks &amp; Web, and Tools &amp; Systems.
 - Keyboard Navigation &mdash; Clear `:focus-visible` focus rings and WCAG AA-compliant contrast ratios across all elements.
 
 ### Performance &amp; Infrastructure
 - Instant Global Delivery &mdash; Compiled into static HTML/CSS and deployed to Cloudflare Pages CDN edge cache.
 - Backward-Compatible URLs &mdash; Automated alias redirects preserve existing links and bookmarks.
-- Sub-20ms Builds &mdash; Built with Rust-powered Zola for near-instant local development and CI/CD pipelines.
+- Sub-20ms Builds &mdash; Built with Zola SSG for near-instant local development and CI/CD pipelines.

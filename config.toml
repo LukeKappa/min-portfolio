@@ -1,7 +1,7 @@
 # Base Configuration for Zola with Duckquill
-base_url = "/"
+base_url = "https://portfolio.lukekappa.dev"
 title = "Luke - Portfolio"
-description = "Luke Esterhuizen - Computer Science Student portfolio showcasing projects, systems work, and technical skills."
+description = "Luke Esterhuizen - Systems & tooling-focused Computer Science student in South Africa showcasing projects, open-source extensions, and technical skills."
 theme = "duckquill"
 
 compile_sass = true
@@ -30,6 +30,8 @@ index_format = "fuse_json"
 author_name = "Luke Esterhuizen"
 author = "Luke Esterhuizen"
 role = "Computer Science Student"
+location = "South Africa"
+availability = "Seeking 2027 Software Engineering Internships / Vac Work · Open to remote & relocation"
 email = "lukekappa@duck.com"
 github = "https://github.com/LukeKappa"
 linkedin = "https://www.linkedin.com/in/lukekappa/"
@@ -52,28 +54,17 @@ scripts = ["donut.js"]
 # Source repository
 source_url = "https://github.com/LukeKappa"
 
-# Skills for the marquee
-skills = [
-    "C++",
-    "Object Oriented Programming",
-    "Data Structures & Algorithms",
-    "Database Systems",
-    "Advanced Networking",
-    "Network Security",
-    "Software Design",
-    "Computer Architecture",
-    "Digital Electronics",
-    "Mathematics for Computing",
-    "IT Project Management",
-    "Linux Operating System",
-    "Cloud Technologies",
-    "Artificial Intelligence Ethics"
+# Grouped technical skills
+skill_groups = [
+    { name = "Languages", items = ["TypeScript", "JavaScript", "C++", "Python", "Java", "C#", "Rust", "SQL"] },
+    { name = "Frameworks & Web", items = ["React", "Node.js", "HTML5 / CSS3", "SCSS", "Chrome Extensions (MV3)", "Zola"] },
+    { name = "Tools & Systems", items = ["Linux", "WSL", "Git / GitHub", "Cloudflare Pages", "Typst"] }
 ]
 
 # Education entries
 education = [
     { title = "BSc in Computer Science", meta = "Eduvos", url = "https://eduvosmarketing.powerappsportals.com/" },
-    { title = "2nd Year Student", meta = "2025 – 2027" }
+    { title = "Expected Graduation: Nov 2027", meta = "2025 – 2027" }
 ]
 
 [extra.nav]
@@ -82,7 +73,7 @@ show_theme_switcher = true
 show_repo = true
 links = [
     { url = "projects", name = "Projects" },
-    { url = "blog", name = "Articles" },
+    # { url = "blog", name = "Articles" }, # Uncomment once articles are published
     { url = "https://github.com/LukeKappa/typst-cv/releases/latest/download/lukeEsterhuizenCV.pdf", name = "CV" }
 ]
 

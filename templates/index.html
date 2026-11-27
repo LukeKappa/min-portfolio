@@ -9,7 +9,29 @@
     <h1>{{ config.extra.author_name }}</h1>
     <p class="role"><small>{{ config.extra.role }}</small></p>
     <div class="bio-content">
-        <p>Computer Science student focusing on systems programming, Linux, and performance-driven software.</p>
+        <p>Systems &amp; tooling-focused Computer Science student building developer tools, browser extensions, and Linux-first software.</p>
+    </div>
+    {% if config.extra.location or config.extra.availability %}
+    <p class="hero-availability">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>
+            {% if config.extra.location %}Based in {{ config.extra.location }}{% endif %}{% if config.extra.location and config.extra.availability %} &middot; {% endif %}{% if config.extra.availability %}{{ config.extra.availability }}{% endif %}
+        </span>
+    </p>
+    {% endif %}
+    <div class="buttons hero-actions">
+        {% if config.extra.cv_url %}
+        <a class="button colored" href="{{ config.extra.cv_url }}" target="_blank" rel="noopener noreferrer">Download CV &rarr;</a>
+        {% endif %}
+        {% if config.extra.github %}
+        <a class="button" href="{{ config.extra.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {% endif %}
+        {% if config.extra.linkedin %}
+        <a class="button" href="{{ config.extra.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        {% endif %}
+        {% if config.extra.email %}
+        <a class="button" href="mailto:{{ config.extra.email }}">Email</a>
+        {% endif %}
     </div>
 </div>
 
@@ -46,23 +68,20 @@
 </section>
 {% endif %}
 
-{% if config.extra.skills %}
+{% if config.extra.skill_groups %}
 <section class="portfolio-section" aria-labelledby="skills-heading">
     <h2 id="skills-heading">Skills</h2>
-    <div class="skills-wrapper">
-        <div class="skills-track">
-            <div class="skills-group">
-                {% for skill in config.extra.skills %}
-                <span class="skill-tag">{{ skill }}</span>
+    <div class="skills-groups">
+        {% for group in config.extra.skill_groups %}
+        <div class="skill-group">
+            <h3 class="skill-group-label">{{ group.name }}</h3>
+            <ul class="skill-tags">
+                {% for skill in group.items %}
+                <li class="skill-tag">{{ skill }}</li>
                 {% endfor %}
-            </div>
-            <!-- Duplicate group for infinite marquee (hidden from screen readers) -->
-            <div class="skills-group" aria-hidden="true">
-                {% for skill in config.extra.skills %}
-                <span class="skill-tag">{{ skill }}</span>
-                {% endfor %}
-            </div>
+            </ul>
         </div>
+        {% endfor %}
     </div>
 </section>
 {% endif %}

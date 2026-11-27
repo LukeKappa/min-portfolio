@@ -16,12 +16,12 @@
     const fps = 30;
     const interval = 1000 / fps;
 
-    // Responsive dimensions
+    // Responsive dimensions (compact so hero & CTAs stay above the fold)
     function getDims() {
       const isMobile = window.innerWidth <= 480;
       return isMobile
-        ? { w: 38, h: 16, r1: 18, r2: 9 }
-        : { w: 52, h: 20, r1: 27, r2: 13 };
+        ? { w: 30, h: 11, r1: 14, r2: 6.5 }
+        : { w: 44, h: 13, r1: 21, r2: 9.5 };
     }
 
     function render(time) {
