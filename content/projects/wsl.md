@@ -21,23 +21,26 @@ links = [
 ]
 +++
 
+![WSL Raycast Extension architecture diagram](/images/wsl-architecture.svg)
+
 ## Problem
-Switching between Windows and WSL often involves opening a terminal, checking running distributions, and manually typing commands. This context switching breaks flow, especially when simply checking system status or launching a specific shell.
+Switching between Windows and WSL often involves opening a terminal, checking running distributions, navigating Linux filesystem paths, and manually typing commands. This context switching breaks flow when managing instances or opening projects in a remote editor.
 
 ## Solution
-Published on the Raycast Store and merged into the official `raycast/extensions` repository after upstream code review, this extension integrates WSL directly into Raycast. It lets you view running distributions, start/stop/restart instances, set defaults, and launch shells with a single keystroke.
+Published on the Raycast Store and merged into the official `raycast/extensions` repository after upstream code review, **WSL Manager** integrates Windows Subsystem for Linux directly into Raycast. It lets you inspect distributions, install or manage instances, and jump straight into WSL projects in your editor with a single keystroke.
 
 ## Features
 
-### Distribution Management
-- Instant Status &mdash; See which distributions are running at a glance.
-- Power Control &mdash; Start, stop, or restart specific WSL instances.
-- Default Handling &mdash; Quickly set or change your default distribution.
+### Distro Management (`list-distros`)
+- Instant Status &mdash; View all installed WSL distributions and their live running state at a glance.
+- Power Control &mdash; Silently start distributions in the background, stop/terminate instances to free resources, or set your default distro.
+- Online Registry Install &amp; Removal &mdash; Browse the online WSL registry to install new distributions or uninstall unused ones.
+- Direct Terminal Launch &mdash; Open a terminal window directly inside any running distribution.
 
-### Seamless Integration
-- Native Feel &mdash; Designed to match Raycast's UI for a consistent experience.
-- Quick Actions &mdash; Launch into your preferred terminal emulator instantly.
+### Smart Project Opener (`open-project`)
+- Multi-Distro Scanning &mdash; Automatically discovers projects in `~/` across active distributions (Ubuntu, Debian, CachyOS, and more).
+- Zero-Config Editor Support &mdash; Intelligently detects installed editors and opens WSL projects directly in VS Code Remote, Cursor, Sublime Text, or your configured preference.
 
 ### Technical Stack
-- TypeScript &amp; React &mdash; Built with Raycast's modern extension API.
-- Node.js Runtime &mdash; Leverages Node child processes to interface with `wsl.exe`.
+- TypeScript &amp; React &mdash; Built on Raycast's extension API with responsive list filtering and keyboard actions.
+- Node.js Runtime &mdash; Uses Node child processes to interface with `wsl.exe`, parse UTF-16 CLI output, and handle process/error states cleanly.

@@ -39,11 +39,16 @@
 					{{- article_string -}}
 				</span>
 			{%- endif %}
-			<h3>
-				<a href="{{ page.permalink | safe }}">
-				{{ page.title }}
-				</a>
-			</h3>
+			<div class="card-title-row">
+				<h3>
+					<a href="{{ page.permalink | safe }}">
+					{{ page.title }}
+					</a>
+				</h3>
+				{%- if page?.extra?.status %}
+					<span class="project-status"><span class="project-status-dot" aria-hidden="true"></span>{{ page.extra.status }}</span>
+				{%- endif %}
+			</div>
 			{%- if page.description %}
 				{{ page.description | markdown | safe }}
 			{%- endif %}

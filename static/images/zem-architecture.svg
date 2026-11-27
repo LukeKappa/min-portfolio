@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240" role="img" aria-label="Zem Rust email client high-level systems design showing mail synchronization, local storage, Rust core engine, and native UI">
+  <rect width="820" height="240" rx="16" fill="#0c0c0e" stroke="#27272a" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="28" y="34" fill="#71717a" font-size="11" font-weight="600" letter-spacing="1.4">DESIGN OVERVIEW · ZEM (RUST EMAIL CLIENT · IN PROGRESS)</text>
+
+    <!-- Box 1 -->
+    <rect x="28" y="64" width="172" height="132" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="44" y="96" fill="#f4f4f5" font-size="13.5" font-weight="700">Mail Transport</text>
+    <text x="44" y="118" fill="#a1a1aa" font-size="11.5">Async sync &amp; send</text>
+    <text x="44" y="138" fill="#71717a" font-size="11">Mailbox state</text>
+    <text x="44" y="156" fill="#71717a" font-size="11">Message parsing</text>
+
+    <line x1="200" y1="130" x2="230" y2="130" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="230,125 240,130 230,135" fill="#71717a"/>
+
+    <!-- Box 2 -->
+    <rect x="240" y="64" width="172" height="132" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="256" y="96" fill="#f4f4f5" font-size="13.5" font-weight="700">Local Store</text>
+    <text x="256" y="118" fill="#a1a1aa" font-size="11.5">Offline-first cache</text>
+    <text x="256" y="138" fill="#71717a" font-size="11">Thread indexing</text>
+    <text x="256" y="156" fill="#71717a" font-size="11">Fast local search</text>
+
+    <line x1="412" y1="130" x2="442" y2="130" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="442,125 452,130 442,135" fill="#71717a"/>
+
+    <!-- Box 3 -->
+    <rect x="452" y="64" width="172" height="132" rx="12" fill="#141417" stroke="#52525b" stroke-width="1.4"/>
+    <text x="468" y="96" fill="#f4f4f5" font-size="13.5" font-weight="700">Rust Core</text>
+    <text x="468" y="118" fill="#a1a1aa" font-size="11.5">Memory-safe engine</text>
+    <text x="468" y="138" fill="#71717a" font-size="11">Low RAM footprint</text>
+    <text x="468" y="156" fill="#71717a" font-size="11">Zero browser runtime</text>
+
+    <line x1="624" y1="130" x2="654" y2="130" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="654,125 664,130 654,135" fill="#71717a"/>
+
+    <!-- Box 4 -->
+    <rect x="664" y="64" width="128" height="132" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="680" y="96" fill="#f4f4f5" font-size="13.5" font-weight="700">Native UI</text>
+    <text x="680" y="118" fill="#a1a1aa" font-size="11.5">Instant startup</text>
+    <text x="680" y="138" fill="#71717a" font-size="11">Keyboard-first</text>
+    <text x="680" y="156" fill="#71717a" font-size="11">Minimalist</text>
+  </g>
+</svg>

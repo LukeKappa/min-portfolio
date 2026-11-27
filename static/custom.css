@@ -907,3 +907,108 @@ main,
     max-width: 100% !important;
     overflow: hidden !important;
 }
+
+/* --------------------------------------------------------------------------
+   Project Status Badge & Architecture Diagrams
+   -------------------------------------------------------------------------- */
+.card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.card-title-row h3 {
+    margin: 0;
+}
+
+.project-status-wrap {
+    margin: 0 0 0.65rem;
+    text-align: center;
+}
+
+.project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background-color: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    color: #fbbf24;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+[data-theme="light"] .project-status,
+:root[data-theme="light"] .project-status {
+    background-color: rgba(217, 119, 6, 0.08);
+    border-color: rgba(217, 119, 6, 0.28);
+    color: #b45309;
+}
+
+.project-status-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background-color: #f59e0b;
+    flex-shrink: 0;
+}
+
+article img[src$=".svg"] {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-glass);
+    transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Search Selection & Empty State
+   -------------------------------------------------------------------------- */
+#search-results .search-result.selected {
+    background-color: var(--fg-muted-2);
+    outline: 1px solid var(--fg-muted-3);
+}
+
+#search-results .search-empty {
+    padding: 0.75rem 1rem;
+    color: var(--fg-muted-4);
+    font-size: var(--font-size-small, 0.875rem);
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   404 Page
+   -------------------------------------------------------------------------- */
+.not-found-page {
+    text-align: center;
+    margin-block: 1rem 2rem;
+}
+
+.not-found-page h1 {
+    font-family: var(--font-system-ui);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-block: 1.25rem 0.5rem;
+}
+
+.not-found-page p {
+    color: var(--fg-muted-4);
+    margin-block: 0 1.5rem;
+}
+
+.not-found-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-block-start: 0 !important;
+}
+

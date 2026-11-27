@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="not-found-page">
+	<div class="crt scanlines" aria-hidden="true">
+		<pre><code>  _  _    ___  _  _
+ | || |  / _ \| || |
+ | || |_| | | | || |_
+ |__   _| |_| |__   _|
+    |_|  \___/   |_|
+
+  $ path not found</code></pre>
+	</div>
+
+	<h1>Page Not Found</h1>
+	<p>The page you requested doesn't exist or has moved.</p>
+
+	<div class="buttons not-found-actions">
+		<a class="colored" href="{{ get_url(path='/', lang=lang) }}">Go Home</a>
+		<a href="{{ get_url(path='projects', lang=lang) }}">View Projects</a>
+	</div>
+</div>
+{% endblock content %}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" role="img" aria-label="WSL Raycast Extension architecture diagram showing Raycast commands interfacing with wsl.exe via Node.js child processes to manage Linux distributions and launch code editors">
+  <rect width="820" height="260" rx="16" fill="#0c0c0e" stroke="#27272a" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="28" y="34" fill="#71717a" font-size="11" font-weight="600" letter-spacing="1.4">ARCHITECTURE · WSL RAYCAST EXTENSION</text>
+
+    <!-- Node 1: Raycast UI -->
+    <rect x="28" y="58" width="205" height="168" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="46" y="86" fill="#f4f4f5" font-size="14" font-weight="700">Raycast UI</text>
+    <text x="46" y="106" fill="#a1a1aa" font-size="11.5">TypeScript + React</text>
+    <rect x="44" y="124" width="173" height="36" rx="7" fill="#1c1c21" stroke="#27272a"/>
+    <text x="56" y="146" fill="#e4e4e7" font-size="11.5" font-family="ui-monospace, monospace">list-distros</text>
+    <rect x="44" y="170" width="173" height="36" rx="7" fill="#1c1c21" stroke="#27272a"/>
+    <text x="56" y="192" fill="#e4e4e7" font-size="11.5" font-family="ui-monospace, monospace">open-project</text>
+
+    <!-- Arrow 1 -->
+    <line x1="233" y1="142" x2="294" y2="142" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="294,137 304,142 294,147" fill="#71717a"/>
+
+    <!-- Node 2: Node Process Bridge -->
+    <rect x="304" y="58" width="212" height="168" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="322" y="86" fill="#f4f4f5" font-size="14" font-weight="700">Process Bridge</text>
+    <text x="322" y="106" fill="#a1a1aa" font-size="11.5">Node.js child_process</text>
+    <rect x="320" y="124" width="180" height="36" rx="7" fill="#1c1c21" stroke="#27272a"/>
+    <text x="332" y="146" fill="#e4e4e7" font-size="11.5" font-family="ui-monospace, monospace">wsl.exe --list -v</text>
+    <rect x="320" y="170" width="180" height="36" rx="7" fill="#1c1c21" stroke="#27272a"/>
+    <text x="332" y="192" fill="#e4e4e7" font-size="11.5" font-family="ui-monospace, monospace">UTF-16 stdout parser</text>
+
+    <!-- Arrow 2a & 2b -->
+    <line x1="516" y1="112" x2="578" y2="112" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="578,107 588,112 578,117" fill="#71717a"/>
+    <line x1="516" y1="176" x2="578" y2="176" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="578,171 588,176 578,181" fill="#71717a"/>
+
+    <!-- Node 3a: WSL 2 Distros -->
+    <rect x="588" y="58" width="204" height="78" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="606" y="85" fill="#f4f4f5" font-size="13.5" font-weight="700">WSL 2 Distributions</text>
+    <text x="606" y="106" fill="#a1a1aa" font-size="11.5">Start · Stop · Install · Shell</text>
+    <text x="606" y="122" fill="#71717a" font-size="10.5">Ubuntu · Debian · CachyOS</text>
+
+    <!-- Node 3b: Editor Launch -->
+    <rect x="588" y="148" width="204" height="78" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="606" y="175" fill="#f4f4f5" font-size="13.5" font-weight="700">Editor Integration</text>
+    <text x="606" y="196" fill="#a1a1aa" font-size="11.5">Auto-detects ~/ projects</text>
+    <text x="606" y="212" fill="#71717a" font-size="10.5">VS Code · Cursor · Sublime</text>
+  </g>
+</svg>

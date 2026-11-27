@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set count = section.pages | length -%}
+
+<h1>{{ section.title }}</h1>
+
+{{ section.content | safe }}
+
+<p>
+	<small>
+		{%- if config.taxonomies | length > 0 -%}
+			{%- for taxon in config.taxonomies -%}
+				<a href="{{- get_url(path='$TAXON', lang=lang) | replace(from='$TAXON', to=taxon.name) | lower -}}">
+					Filter by {{ taxon.name }}
+				</a>
+				<span> &bull; </span>
+			{%- endfor %}
+		{%- endif %}
+		{{ count }} project{% if count != 1 %}s{% endif %}
+	</small>
+</p>
+
+{% include "partials/articles.html" %}
+{% endblock content %}

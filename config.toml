@@ -1,10 +1,11 @@
 # Base Configuration for Zola with Duckquill
 base_url = "https://portfolio.lukekappa.dev"
 title = "Luke - Portfolio"
-description = "Luke Esterhuizen - Systems & tooling-focused Computer Science student in South Africa showcasing projects, open-source extensions, and technical skills."
+description = "Luke Esterhuizen - Systems & tooling-focused Computer Science student in South Africa building Rust apps, Raycast extensions, and Linux-first software."
 theme = "duckquill"
 
 compile_sass = true
+minify_html = true
 build_search_index = true
 generate_feeds = true
 feed_filenames = ["rss.xml", "atom.xml"]
@@ -49,7 +50,6 @@ show_backlinks = true
 
 # Additional custom stylesheet
 styles = ["custom.css"]
-scripts = ["donut.js"]
 
 # Source repository
 source_url = "https://github.com/LukeKappa"

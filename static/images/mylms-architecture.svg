@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" role="img" aria-label="MyLMS Downloader architecture diagram showing Manifest V3 content script, service worker download queue, and chrome.debugger headless PDF export">
+  <rect width="820" height="260" rx="16" fill="#0c0c0e" stroke="#27272a" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="28" y="34" fill="#71717a" font-size="11" font-weight="600" letter-spacing="1.4">ARCHITECTURE · MYLMS DOWNLOADER (MANIFEST V3)</text>
+
+    <!-- Node 1: Moodle DOM -->
+    <rect x="28" y="58" width="205" height="168" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="46" y="86" fill="#f4f4f5" font-size="14" font-weight="700">Content Script</text>
+    <text x="46" y="106" fill="#a1a1aa" font-size="11.5">Eduvos MyLMS (Moodle)</text>
+    <rect x="44" y="124" width="173" height="36" rx="7" fill="#1c1c21" stroke="#27272a"/>
+    <text x="56" y="146" fill="#e4e4e7" font-size="11.5">Inline activity badges</text>
+    <rect x="44" y="170" width="173" height="36" rx="7" fill="#1c1c21" stroke="#27272a"/>
+    <text x="56" y="192" fill="#e4e4e7" font-size="11.5">DOM course &amp; section parser</text>
+
+    <!-- Arrow 1 -->
+    <line x1="233" y1="142" x2="294" y2="142" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="294,137 304,142 294,147" fill="#71717a"/>
+
+    <!-- Node 2: Service Worker -->
+    <rect x="304" y="58" width="212" height="168" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="322" y="86" fill="#f4f4f5" font-size="14" font-weight="700">Service Worker</text>
+    <text x="322" y="106" fill="#a1a1aa" font-size="11.5">Local-only · Zero servers</text>
+    <rect x="320" y="124" width="180" height="36" rx="7" fill="#1c1c21" stroke="#27272a"/>
+    <text x="332" y="146" fill="#e4e4e7" font-size="11.5">Sequential batch queue</text>
+    <rect x="320" y="170" width="180" height="36" rx="7" fill="#1c1c21" stroke="#27272a"/>
+    <text x="332" y="192" fill="#e4e4e7" font-size="11.5" font-family="ui-monospace, monospace">chrome.debugger</text>
+
+    <!-- Arrow 2a & 2b -->
+    <line x1="516" y1="112" x2="578" y2="112" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="578,107 588,112 578,117" fill="#71717a"/>
+    <line x1="516" y1="176" x2="578" y2="176" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="578,171 588,176 578,181" fill="#71717a"/>
+
+    <!-- Node 3a: Structured Disk Output -->
+    <rect x="588" y="58" width="204" height="78" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="606" y="85" fill="#f4f4f5" font-size="13.5" font-weight="700">Structured Disk Tree</text>
+    <text x="606" y="106" fill="#a1a1aa" font-size="11" font-family="ui-monospace, monospace">MyLMS/[Course]/[Week]/</text>
+    <text x="606" y="122" fill="#71717a" font-size="10.5">PDF · DOCX · PPTX · ZIP</text>
+
+    <!-- Node 3b: Headless PDF -->
+    <rect x="588" y="148" width="204" height="78" rx="12" fill="#141417" stroke="#3f3f46" stroke-width="1.2"/>
+    <text x="606" y="175" fill="#f4f4f5" font-size="13.5" font-weight="700">Book-to-PDF Export</text>
+    <text x="606" y="196" fill="#a1a1aa" font-size="11.5">Multi-chapter print pipeline</text>
+    <text x="606" y="212" fill="#71717a" font-size="10.5">Paginated single-file PDF</text>
+  </g>
+</svg>

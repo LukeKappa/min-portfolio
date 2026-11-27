@@ -2,7 +2,7 @@
 title = "MyLMS Downloader"
 description = "A Chrome extension for Eduvos MyLMS that automates downloading and organizing course materials into structured folders."
 template = "project.html"
-weight = 2
+weight = 3
 aliases = ["pdfdownloadmylms.html", "mylms.html", "mylms-downloader.html", "mylms-downloader", "mylms-downloader/"]
 
 [taxonomies]
@@ -19,6 +19,8 @@ links = [
     { label = "Video Guide", url = "https://youtu.be/HpzUhBMyyl4" }
 ]
 +++
+
+![MyLMS Downloader Manifest V3 architecture diagram](/images/mylms-architecture.svg)
 
 ## Problem
 Navigating Eduvos MyLMS to locate and download course materials is repetitive and slow. Files are scattered across weekly modules, requiring tedious clicking through nested pages, and multi-chapter books lack single-document export options.

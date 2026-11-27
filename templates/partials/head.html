@@ -1,7 +1,7 @@
 <head>
 	<!-- {{ now() | date(format='%F %a %R') }} -->
 	<meta charset="UTF-8" />
-	<meta name="description" content="{{ config.description }}" />
+	<meta name="description" content="{% include 'partials/description.html' %}" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="theme-color" content="{{ config.extra?.accent_color | default(value='#9a9996') | safe }}" />
 	{%- if config.extra?.accent_color_dark %}
@@ -12,6 +12,8 @@
 	{%- endif %}
 	<title>{% include "partials/title.html" %}</title>
 	<link rel="canonical" href="{{ current_url | default(value='/') | safe }}" />
+
+	<script>(function(){try{var t=localStorage.getItem("theme");if(t&&t!=="system")document.documentElement.setAttribute("data-theme",t);else if(t==="system")document.documentElement.removeAttribute("data-theme");}catch(e){}})();</script>
 
 	{%- if config.extra?.comments %}
 		<link rel="me" href="https://{{ config.extra.comments.host }}/@{{ config.extra.comments.user }}" />
@@ -74,7 +76,7 @@
 
 	{%- set scripts = ["closable.js"] %}
 
-	{%- if config.extra?.show_copy_button %}
+	{%- if config.extra?.show_copy_button and current_path | default(value="") != "/" %}
 		{%- set scripts = [...scripts, "copy-button.js"] %}
 	{%- endif %}
 
@@ -90,7 +92,8 @@
 		{%- if config.search.index_format == "elasticlunr_json" -%}
 			{%- set scripts = [...scripts, "elasticlunr.min.js", "search-elasticlunr.js"] %}
 		{%- elif config.search.index_format == "fuse_json" -%}
-			{%- set scripts = [...scripts, "fuse.js", "search-fuse.js"] %}
+			<meta name="fuse-src" content="{{ get_url(path='fuse.js', cachebust=true) | safe }}" />
+			{%- set scripts = [...scripts, "search-fuse.js"] %}
 		{%- endif -%}
 	{%- endif %}
 
@@ -118,12 +121,66 @@
 		{%- endfor %}
 	{%- endif %}
 
+	{%- set og_image = get_url(path='card.png', cachebust=true) -%}
+	<meta property="og:type" content="{% if page %}article{% else %}website{% endif %}" />
 	<meta property="og:site_name" content="{{ config.title }}" />
 	<meta property="og:title" content="{% include 'partials/title.html' %}" />
 	<meta property="og:url" content="{{ current_url | default(value='/') | safe }}" />
 	<meta property="og:description" content="{% include 'partials/description.html' %}" />
 	{%- if config.extra?.card is not defined or config.extra?.card != false -%}
-		<meta property="og:image" content="{% include 'partials/card.html' %}" />
+		<meta property="og:image" content="{{ og_image | safe }}" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content="{{ og_image | safe }}" />
 	{%- endif -%}
+	<meta name="twitter:title" content="{% include 'partials/title.html' %}" />
+	<meta name="twitter:description" content="{% include 'partials/description.html' %}" />
 	<meta property="og:locale" content="{{ <translate key="date_locale" default="en_US" language_strings /> }}" />
+
+	{%- if current_path | default(value="") == "/" %}
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "Person",
+				"name": "{{ config.extra.author_name }}",
+				"url": "{{ config.base_url | safe }}",
+				"jobTitle": "{{ config.extra.role }}",
+				"email": "mailto:{{ config.extra.email }}",
+				"address": { "@type": "PostalAddress", "addressCountry": "ZA" },
+				"alumniOf": { "@type": "CollegeOrUniversity", "name": "Eduvos" },
+				"sameAs": [
+					"{{ config.extra.github | safe }}",
+					"{{ config.extra.linkedin | safe }}"
+				],
+				"knowsAbout": ["Rust", "TypeScript", "JavaScript", "C++", "Python", "React", "Node.js", "Linux", "WSL"]
+			},
+			{
+				"@type": "WebSite",
+				"name": "{{ config.title }}",
+				"url": "{{ config.base_url | safe }}",
+				"description": "{{ config.description }}"
+			}
+		]
+	}
+	</script>
+	{%- elif page?.extra?.kind == "project" %}
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareSourceCode",
+		"name": "{{ page.title }}",
+		"description": "{{ page.description | default(value=config.description) }}",
+		"url": "{{ page.permalink | safe }}",
+		"author": {
+			"@type": "Person",
+			"name": "{{ config.extra.author_name }}",
+			"url": "{{ config.base_url | safe }}"
+		}{% if page.extra.links and page.extra.links | length > 0 %},
+		"codeRepository": "{{ page.extra.links[0].url | safe }}"{% endif %}
+	}
+	</script>
+	{%- endif %}
 </head>

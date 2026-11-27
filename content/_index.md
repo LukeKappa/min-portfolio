@@ -1,6 +1,9 @@
 +++
 title = "Home"
 sort_by = "weight"
+
+[extra]
+scripts = ["donut.js"]
 +++
 
 {% <crt> %}

@@ -9,7 +9,7 @@
     <h1>{{ config.extra.author_name }}</h1>
     <p class="role"><small>{{ config.extra.role }}</small></p>
     <div class="bio-content">
-        <p>Systems &amp; tooling-focused Computer Science student building developer tools, browser extensions, and Linux-first software.</p>
+        <p>Systems &amp; tooling-focused Computer Science student building Rust apps, developer tools, and Linux-first software.</p>
     </div>
     {% if config.extra.location or config.extra.availability %}
     <p class="hero-availability">
@@ -29,7 +29,12 @@
         {% for project in projects_section.pages %}
         <article>
             <a href="{{ project.permalink | safe }}"></a>
-            <h3>{{ project.title }}</h3>
+            <div class="card-title-row">
+                <h3>{{ project.title }}</h3>
+                {% if project.extra.status %}
+                <span class="project-status"><span class="project-status-dot" aria-hidden="true"></span>{{ project.extra.status }}</span>
+                {% endif %}
+            </div>
             {% if project.description %}
             <p>{{ project.description }}</p>
             {% endif %}
