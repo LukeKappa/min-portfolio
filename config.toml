@@ -62,7 +62,8 @@ skill_groups = [
 # Education entries
 education = [
     { title = "BSc in Computer Science", meta = "Eduvos", url = "https://eduvosmarketing.powerappsportals.com/" },
-    { title = "Expected Graduation: Nov 2027", meta = "2025 – 2027" }
+    { title = "Expected Graduation: Nov 2027", meta = "2025 – 2027" },
+    { title = "85.4% Cumulative Average", meta = "16 / 19 Distinctions" }
 ]
 
 [extra.nav]
